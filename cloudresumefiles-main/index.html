@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sourin Bhandari - Resume</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1 id="name">Sourin Bhandari</h1>
+        <p id="title">BCA Student</p>
+        <div class="contact">
+            <p><a href="mailto:sourinbhandari6@gmail.com">sourinbhandari6@gmail.com</a></p>
+            <p><a href="https://www.linkedin.com/in/sourin-bhandari-39866b3b9/">linkedin.com/in/sourin</a></p>
+            <p><a href="https://github.com/Sourin002/CloudResumeChallenge.git">github.com/brendagold</a></p>
+            <p><a href="https://www.facebook.com/share/1DWiVyUiGo/">facebook.com</a></p>
+        </div>
+    </header>
+    <main>
+        <section>
+            <h2>Professional Summary</h2>
+            <p>Motivated third-year BCA student at Techno Main Salt Lake with a basic understanding of C programming and
+                web development. Interested in building websites and learning new technologies. Familiar with
+                programming concepts and eager to improve technical skills through practical projects. Looking for
+                opportunities to gain industry experience and grow as a web developer.</p>
+        </section>
+        <section>
+            <h2>Skills / Competencies</h2>
+            <ul>
+                <li>Programming Languages: C Programming.</li>
+                <li>Web Development: HTML, CSS, JavaScript.</li>
+                <li>Database: MySQL</li>
+                <li>Tools: VS Code, Git, GitHub</li>
+                <li>Soft Skills: Problem-solving, Communication, Teamwork, Willingness to Learn.</li>
+
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <ul>
+                <li><strong>Techno Main Salt Lake, Kolkata</strong> | Bachelor of Computer Applications (BCA),Third Year
+                </li>
+            </ul>
+        </section>
+        <section>
+            <h2>Projects</h2>
+            <ul>
+                <li><strong>AutoCare Service Hub</strong>: - Developed a vehicle service management web application.
+                    - Worked with PHP, MySQL, HTML and CSS.
+                    - Implemented user login, service requests and admin dashboard.
+                </li>
+                <li><strong>Spotify Homepage</strong>:
+                    - Worked with HTML and CSS.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Certifications</h2>
+            <ul>
+                <li><strong>AWS</strong> Certified Cloud Foundation Training (November 2026)</li>
+                <li><strong>TATA</strong> Certified Data Visualisation (August 2026)</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <h4>Designed by <a href='https://devmary.com'>Sourin</a> for Cloud Resume Challenge.</h4>
+        <p>Read the project documentation <a>here</a> </p>
+        <p> Website views count: <span id="viewCount">Loading...</span> </p>
+    </footer>
+
+
+
+    <script>
+        async function updateviewCount() {
+            const countElement = document.getElementById("viewCount");
+
+            try {
+                const response = await fetch(
+                    "https://tf7vst2x7bwfpro2bqxhdx4rry0vblfo.lambda-url.us-east-1.on.aws/"
+                );
+
+                if (!response.ok) {
+                    throw new Error("API Error: " + response.status);
+                }
+
+                const data = await response.json();
+
+                countElement.textContent = data.count;
+
+            } catch (error) {
+                console.error("viewCount error:", error);
+                countElement.textContent = "error";
+            }
+        }
+
+        updateviewCount();
+    </script>
+
+
+
+</body>
+
+</html>
