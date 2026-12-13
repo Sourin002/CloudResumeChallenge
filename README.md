@@ -2,7 +2,7 @@
 
 A full-stack, serverless web application hosting my personal resume, built as part of the Cloud Resume Challenge.
 
-**Live Site:** https://myresumeweb.amplifyapp.com/
+**Live Site:** https://myresumeweb.amplify.app/
 
 ## Architecture Overview
 
